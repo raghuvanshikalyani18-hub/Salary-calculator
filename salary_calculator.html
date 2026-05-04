@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Beautician Salary Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6fb;
+            text-align: center;
+            padding: 40px;
+        }
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 340px;
+            margin: auto;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #ff4d6d;
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+        h3 { margin-top: 15px; }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Salary Calculator</h2>
+
+    <select id="role">
+        <option value="fresher">Fresher</option>
+        <option value="regular">Regular Beautician</option>
+        <option value="senior">Senior Beautician</option>
+    </select>
+
+    <input type="number" id="revenue" placeholder="Enter Total Revenue ₹">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+function calculate() {
+    let role = document.getElementById("role").value;
+    let revenue = parseFloat(document.getElementById("revenue").value);
+
+    if (!revenue) {
+        alert("Enter revenue");
+        return;
+    }
+
+    let base = 0;
+    let commission = 0;
+    let bonus = 0;
+
+    if (role === "fresher") {
+        base = 6000;
+        commission = revenue * 0.08;
+
+    } else if (role === "regular") {
+        base = 7000;
+        if (revenue <= 100000) {
+            commission = revenue * 0.10;
+        } else {
+            commission = (100000 * 0.10) + ((revenue - 100000) * 0.11);
+        }
+
+    } else if (role === "senior") {
+        base = 9000;
+        if (revenue <= 150000) {
+            commission = revenue * 0.12;
+        } else {
+            commission = (150000 * 0.12) + ((revenue - 150000) * 0.13);
+        }
+    }
+
+    if (revenue > 250000) {
+        bonus = (revenue - 250000) * 0.03;
+    } else if (revenue > 200000) {
+        bonus = (revenue - 200000) * 0.02;
+    }
+
+    let total = base + commission + bonus;
+
+    document.getElementById("result").innerHTML =
+        "Base: ₹" + base +
+        "<br>Commission: ₹" + Math.round(commission) +
+        "<br>Bonus: ₹" + Math.round(bonus) +
+        "<br><br><b>Total Salary: ₹" + Math.round(total) + "</b>";
+}
+</script>
+
+</body>
+</html>
